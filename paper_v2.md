@@ -3,8 +3,8 @@
 **作者**：Carbon Neon Hydrogen  
 **版本**：研究论文预印本 V2（理论推演与数值验证综合定稿）
 
-> **核心物理提要**：我们将 OpenAI（2026 年 11 月）《张量渐近谱中的欧几里得几何》中关于实希尔伯特空间张量对数谱价 $`H(T; x) = W(S)\log_2 F_S(T)`$ 的三大支柱——**三角形半周长律（Triangle Semiperimeter Law）**、**高维欧氏均值宽度律（Mean-Width Law）**与**非正曲率 / 平移交叉分解（CAT(0) & Shifted Crossing）**——系统引入量子网络的因果结构、真网络多体纠缠（GME / GNME）与无输入量子网络非定域性研究。结合同日伴随工作 `[27]` 中任意域上矩形矩阵乘法指数的精确刻画，我们证明并数值验证了四项核心物理结论：
-> 1. **三体量子网络谱线透镜 $`\mathcal{D}_3 \subseteq \mathcal{L}`$ 与催化不可逆性**：任意纯两体三角形网络 $|\triangle(a,b,c)\rangle$ 与矩形矩阵乘法张量 $\langle 2^c, 2^a, 2^b\rangle$ 同构；其归一化线价三元组集合 $`\mathcal{D}_3`$ 满足 $`\mathcal{D}_3 \subseteq \mathcal{L}`$ 且 $`\mathrm{conv}(\mathcal{D}_3) = \mathcal{L}`$，精确夹在“欧氏半周长下底面（$\sum D_e \ge 2$）”与伴随工作 `[27]` 给出的“矩形指数对偶上穹顶（$\sum \arcsin\sqrt{D_e} \le \pi$）”之间，直接导出三角形网络与 $`\mathrm{GHZ}_2`$ 之间**在允许任意量子催化与渐近多拷贝下依然存在的绝对不可逆相变**（最高往返催化效率 $\eta_{\max} = 8/9$，损失 $1/9$）。
+> **核心物理提要**：我们将 OpenAI（2026 年 11 月）《张量渐近谱中的欧几里得几何》中关于实希尔伯特空间张量对数谱价 $`H(T; x) = W(S)\log_2 F_S(T)`$ 的三大支柱——**三角形半周长律（Triangle Semiperimeter Law）**、**高维欧氏均值宽度律（Mean-Width Law）**与**非正曲率 / 平移交叉分解（CAT(0) & Shifted Crossing）**——系统引入量子网络的因果结构、真网络多体纠缠（GME / GNME）与无输入量子网络非定域性研究。结合同日伴随工作 `[27]` 中任意域上矩形矩阵乘法指数的闭式刻画及 Vassilevska Williams（MIT）对其匹配下界与 $\alpha=1/2$ 的独立确认，我们证明并数值验证了四项核心物理结论：
+> 1. **三体量子网络谱线透镜 $`\mathcal{D}_3 \subseteq \mathcal{L}`$ 与催化不可逆性**：任意纯两体三角形网络 $|\triangle(a,b,c)\rangle$ 与矩形矩阵乘法张量 $\langle 2^c, 2^a, 2^b\rangle$ 同构；其归一化线价三元组集合 $`\mathcal{D}_3`$ 满足 $`\mathcal{D}_3 \subseteq \mathcal{L}`$ 且 $`\mathrm{conv}(\mathcal{D}_3) = \mathcal{L}`$，精确夹在“欧氏半周长下底面（$\sum D_e \ge 2$）”与矩形矩阵乘法指数闭式公式诱导的“矩形指数对偶上穹顶（$\sum \arcsin\sqrt{D_e} \le \pi$）”之间，直接导出三角形网络与 $`\mathrm{GHZ}_2`$ 之间**在允许任意量子催化与渐近多拷贝下依然存在的绝对不可逆相变**（最高往返催化效率 $\eta_{\max} = 8/9$，损失 $1/9$）。
 > 2. **多节点环网超激活与 $C_4$ 勾股干涉相变**：利用 Crofton 超平面积分与 Behrend 欧氏球面集构造，在统一的欧氏几何谱价框架下证明**所有奇环与偶环网络 $C_N$（$N \ge 3$）对 $`\mathrm{GHZ}_2^{(N)}`$ 的渐近催化 SLOCC 提纯容量均精确饱和半周长上界 $R = 2$**（相比确定性边不交生成树 LOCC 打包速率 $N/(N-1)$ 实现高达 $2\times$ 的速率提升）；在四节点交叉路由 $C_4$ 上，欧氏二维谱平面在单割界完全失效时给出精确的**勾股量子干涉帕累托圆弧**及非对称**死区相变**（$`\rho_+ < |t-u|`$ 时干涉零增益）。
 > 3. **Renou / RGB4 概率张量的手性跃迁**：在 Renou et al. (2019) 无输入三角形分布 $P_{\mathrm{Renou}}(u)$ 中，量子振幅张量 $T_{\mathcal{A}}(u)$ 的欧氏谱价对所有 $u$ 恒为 $P$；经 Born 规则平方后，Token 扇区在 $u^2=1/2$ 处从全置换张量 $`T_{S_3}`$（对角提取率 $\log_2 3 \approx 1.5850$ bits）发生不连续的**手性对称破缺跃迁**，对一切 $u^2 \in [0, 1] \setminus \{1/2\}$ 精确同构于紧致手性张量 $T_{\mathrm{chir}}$（经非对称单射权重与 Strassen 上下界夹逼严格证得 $`\log_2 \underline{Q}(T_{\mathrm{chir}}) = \log_2 3 + 1/3 \approx 1.9183`$ bits），且整个分布族在 $u^2 \in [0.50, 0.99]$ 上始终饱和 CVZ 量子泛函 $`\log_2 F_{(1/3,1/3,1/3)} = 2.0000`$。
 > 4. **量子膨胀（Wolfe 2021）与张量渐近谱的三重物理分化**：深刻剖析了为何 Strassen–OpenAI 张量渐近谱天然刻画“有限边容量与催化 SLOCC 几何障碍”，却无法直接充当无维度上限的经典–量子（C/Q）非定域性判据——根源在于**正定锥擦除（$`\mathbb{R}_{\ge 0}`$ / PSD $\to \mathrm{GL}$ 符号秩）**、**并行多拷贝纠缠操作 vs. 不可克隆重连（Non-Fan-Out Inflation）**以及**维度敏感 vs. 维度无关**的机制差异，并据此绘出融合两者的二维联合相图 $(c_{\mathrm{edge}}, V)$。
@@ -83,9 +83,9 @@ $$
 
 对于最基本的三节点三角形网络 $J = \{A, B, C\}$，两体纠缠资源池 $`|\triangle(a, b, c)\rangle = |\Phi^+_{2^a}\rangle_{AB} \otimes |\Phi^+_{2^b}\rangle_{BC} \otimes |\Phi^+_{2^c}\rangle_{CA}`$ 在计算基下与 Strassen 矩形矩阵乘法张量 $\langle 2^c, 2^a, 2^b \rangle$ **完全同构**（下标对应关系：$A$ 持有 $(k,i)$，$B$ 持有 $(i,j)$，$C$ 持有 $(j,k)$）。
 
-将三节点上所有满足 $`\varphi(\mathrm{GHZ}_2) = \varphi(\Delta_J(2)) = 2`$ 的归一化谱点 $\varphi$ 映射为线价三元组 $`D = (D_{AB}, D_{BC}, D_{CA}) \in [0, 1]^3`$（其中 $`D_{uv} = \log_2 \varphi(E_{uv}(2))`$）。我们结合 OpenAI 主论文（Section 5.1 & `TriangleSemiperimeter.lean`）的平直下底定理，以及 OpenAI 同日伴随论文 **`[27]`**（*The matrix multiplication exponent is nine fourths*, 其 Lean 形式化范围为 `ComparatorChallenges/MatrixExponent.lean`, 见 `OAI-lean-docs-107.md`）中关于任意域上精确矩形矩阵乘法指数 $\omega(F; x,y,z)$ 的结果，精确刻画三体网络线价体 $`\mathcal{D}_3`$ 如下：
+将三节点上所有满足 $`\varphi(\mathrm{GHZ}_2) = \varphi(\Delta_J(2)) = 2`$ 的归一化谱点 $\varphi$ 映射为线价三元组 $`D = (D_{AB}, D_{BC}, D_{CA}) \in [0, 1]^3`$（其中 $`D_{uv} = \log_2 \varphi(E_{uv}(2))`$）。我们结合 OpenAI 主论文（Section 5.1 & `TriangleSemiperimeter.lean`）的平直下底定理，以及任意域上精确矩形矩阵乘法指数 $\omega(F; x,y,z)$ 的完整刻画——其中匹配下界与 $\alpha=1/2$、$(1,k,1)$ 形状指数 $`1+k+\frac{1}{4k}`$ 由 Vassilevska Williams（MIT, *The exponents for rectangular matrix multiplication are also tight*）紧接着给出独立严格证明（上界此前已由 Uznański 与 Amanov–van den Berg–Zuiddam 确立），而 OpenAI 同日伴随工作 **`[27]`**（`ComparatorChallenges/MatrixExponent.lean`, 见 `OAI-lean-docs-107.md`）亦给出了任意域上的闭式公式——从而将三体网络线价体 $`\mathcal{D}_3`$ 精确刻画如下：
 
-> **定理 1（三体量子网络谱线透镜 $`\mathcal{D}_3`$ 的凸包与双界刻画，条件于 `[27]`）**
+> **定理 1（三体量子网络谱线透镜 $`\mathcal{D}_3`$ 的凸包与双界刻画）**
 > 记双面透镜紧致凸体为
 >
 > $$
@@ -93,7 +93,7 @@ $$
 > $$
 >
 > 1. **平直欧氏下底（无条件成立）**：由 OpenAI 主论文 Section 5.1 与 `TriangleSemiperimeter.lean`（`two_le_sum_wire_logs`），所有归一化谱点均满足 $`\sum_e D_e \ge 2`$，且平底面 $`\{D \in [0,1]^3 : \sum_e D_e = 2\}`$ 上每一点均由平面三角形放置精确实现（OpenAI 主论文 Theorem 1.1 & 5.3）。
-> 2. **矩形指数对偶上穹顶与凸包精确刻画（条件于 `[27]`）**：所有归一化谱点诱导出的三体线价体 $`\mathcal{D}_3 \subset [0, 1]^3`$ 满足
+> 2. **矩形指数对偶上穹顶与凸包精确刻画（由 `[27]` 给出闭式刻画并经 MIT 独立后续工作确认）**：所有归一化谱点诱导出的三体线价体 $`\mathcal{D}_3 \subset [0, 1]^3`$ 满足
 >
 >    $$
 >    \mathcal{D}_3 \subseteq \mathcal{L}, \qquad \mathrm{conv}(\mathcal{D}_3) = \mathcal{L},
@@ -101,14 +101,14 @@ $$
 >
 >    其中平直欧氏下底面与矩形指数对偶上穹顶（$`\sum_e \arcsin\sqrt{D_e} = \pi`$）上的暴露点均由合法归一化谱点实现（注意：$\mathcal{L}$ 是紧致凸集但非严格凸——除平底面外，上穹顶与立方体边面的交界还包含三条直线段 $(1,t,1-t)$、$(t,1,1-t)$、$(t,1-t,1)$，$t\in[0,1]$）。
 
-*注（文献归因与曲率说明）*：OpenAI 主论文 PDF 本身**并未陈述或证明**矩形矩阵乘法指数 $\omega(x,y,z)$ 或 $\alpha = 1/2$（它仅在 Section 1.2 与 References 中引用伴随论文 `[24]`/`[27]`）。此外，主论文 Theorem 4.3 的 Alexandrov CAT(0) 非正曲率本质上是**四点 / 双测地线中点曲率约束**（Eq. (4.3)–(4.5)），并不对单个三角形三边距离给出任何上界（欧氏平面本身即 CAT(0)，恰对应下底面 $\sum D_e = 2$）；因此上穹顶 $\sum \arcsin\sqrt{D_e} = \pi$ 的代数起源完全是 `[27]` 的矩形矩阵乘法指数对偶，而非 CAT(0) 曲率。
+*注（文献归因与曲率说明）*：OpenAI 主论文 PDF 本身**并未陈述或证明**矩形矩阵乘法指数 $\omega(x,y,z)$ 或 $\alpha = 1/2$（它仅在 Section 1.2 与 References 中引用伴随论文 `[24]`/`[27]`）；不过由于我们手头缺少 `[27]` 全文 PDF，仅能从 `OAI-lean-docs-107.md` 确认其声明范围，而 Virginia Vassilevska Williams 的 MIT 后续论文已独立证明匹配下界及 $\alpha=1/2$ 与 $(1,k,1)$ 指数 $`1+k+\frac{1}{4k}`$（与闭式公式完全吻合），从而使这一上穹顶界不再仅依赖 `[27]`。此外，主论文 Theorem 4.3 的 Alexandrov CAT(0) 非正曲率本质上是**四点 / 双测地线中点曲率约束**（Eq. (4.3)–(4.5)），并不对单个三角形三边距离给出任何上界（欧氏平面本身即 CAT(0)，恰对应下底面 $\sum D_e = 2$）；因此上穹顶 $\sum \arcsin\sqrt{D_e} = \pi$ 的代数起源完全是矩形矩阵乘法指数的 Legendre–Fenchel 对偶，而非 CAT(0) 曲率。
 
 > **开放猜想 1（三体谱线透镜内部实现猜想）**
 > 是否 $`\mathcal{D}_3`$ 本身恰好等于整个紧致凸体 $\mathcal{L}$（即 $`\mathcal{D}_3 = \mathcal{L}`$），抑或 $\mathcal{L}$ 严格内部存在无法由单个归一化谱点实现的点？正如 OpenAI 主论文 Section 1.1（pp. 2–3）指出的，两个谱点的乘积/几何平均一般不满足直和可加性，因此目前仅能由支撑函数与 Krein–Milman 定理严格推出 $`\mathrm{conv}(\mathcal{D}_3) = \mathcal{L}`$；任意内部点能否由单个谱点实现仍是一个开放问题。
 
 **严格推导**：
 1. **平直下底（OpenAI 主论文 Section 5.1 & `TriangleSemiperimeter.lean`）**：从任意三重 $2r$ 维边线 $\langle 2r, 2r, 2r\rangle$ 出发，利用不含三项等差数列（3-AP-free）的 Behrend / Salem–Spencer 集合可提取出 $\Delta_J(r^2)$（对数率 $2 \log r$），迫使所有归一化谱点满足 $`D_{AB} + D_{BC} + D_{CA} \ge 2`$。反过来，平面上任意满足三角不等式的三角形 $`(x_A, x_B, x_C) \subset \mathbb{R}^2`$ 在周长 $P = 2$ 的归一化下给出 $`D_{uv} = \|x_u - x_v\|_2`$，精确铺满平面三角形 $`\{D_{AB} + D_{BC} + D_{CA} = 2,\; 0 \le D_e \le 1\}`$，中心点为等边三角形 $(2/3, 2/3, 2/3)$。
-2. **矩形指数对偶上穹顶（精确 $\omega(F; x,y,z)$ 的 Legendre–Fenchel 对偶，条件于 `[27]`）**：由 OpenAI 伴随工作 `[27]` 与 `OAI-lean-docs-107.md` 对任意域 $F$ 上矩形矩阵乘法指数的精确刻画（排序 $x \ge y \ge z > 0$）：
+2. **矩形指数对偶上穹顶（精确 $\omega(F; x,y,z)$ 的 Legendre–Fenchel 对偶，由 `[27]` 声明并经 MIT 独立工作确认下界）**：由 OpenAI 伴随工作 `[27]` 与 `OAI-lean-docs-107.md` 所列任意域 $F$ 上矩形矩阵乘法指数公式（排序 $x \ge y \ge z > 0$；与 Vassilevska Williams 的独立下界确认及 Uznański / Amanov–van den Berg–Zuiddam 上界吻合）：
 
    $$
    \sup_{D \in \mathcal{D}_3} (x D_1 + y D_2 + z D_3) = \omega(F; x, y, z) = x + y + \frac{\big[\max\big(0, (x+y)z - xy\big)\big]^2}{4xyz},
@@ -221,15 +221,15 @@ $$
    H\big(|\rho\rangle\!\rangle; x\big) \;\le\; \sum_{(u,v) \in E} \|x_u - x_v\|_2 \,\log_2 R_{\mathrm{op}}(\sigma_{uv}) \;+\; W\big(\{x_v\}_{v \in V}\big) \cdot B_\Lambda.
    $$
 
-   这一不等式把 Kraft 的三体经典关联态 $`\rho_k^C = \frac{1}{k}\sum_{j=0}^{k-1} |jjj\rangle\langle jjj|`$ 定量地纳入同一几何框架：$\rho_k^C$ 的 Liouville 向量即 $\Delta_J(k)$，其欧氏谱价 $`H(|\rho_k^C\rangle\!\rangle; x_{\triangle}) = \frac{P}{2}\log_2 k`$ 直接证明——即便允许无限量子边，在无共享随机性（$B_\Lambda=0$）时每条两体边平均至少需付出 $\frac{1}{3}\log_2 k$ 算符比特才能伪造出 $k$ 态经典关联，而全局共享随机性本身在欧氏几何中的精确单比特“价格”正是高斯均值宽度 $W(x)$！
+   这一不等式把 Kraft 的三体经典关联态 $`\rho_k^C = \frac{1}{k}\sum_{j=0}^{k-1} |jjj\rangle\langle jjj|`$ 定量地纳入同一几何框架：$\rho_k^C$ 的 Liouville 向量即 $\Delta_J(k)$，在周长为 $P$ 的等边三角形放置（每边长 $P/3$）下，其欧氏谱价 $`H(|\rho_k^C\rangle\!\rangle; x_{\triangle}) = \frac{P}{2}\log_2 k`$；代入 $B_\Lambda=0$ 的上界得 $`\frac{P}{2}\log_2 k \le \frac{P}{3}\sum_{e} C_e \implies \frac{1}{3}\sum_{e} C_e \ge \frac{1}{2}\log_2 k`$——这直接证明，即便允许任意局域操作（CPTP / 线性映射）与渐近多拷贝纠缠催化，在无共享随机性（$B_\Lambda=0$）时每条两体边平均至少仍需付出 $\frac{1}{2}\log_2 k$ 算符比特（对应算符 Schmidt 秩几何平均 $\ge \sqrt{k}$，三边总容量 $\ge \frac{3}{2}\log_2 k$）才能伪造出 $k$ 态经典关联，而全局共享随机性本身在欧氏几何中的精确单比特“价格”正是高斯均值宽度 $W(x)$！
 
-| 目标量子态 | 局域维数 | $\mu^2$ (See-Saw 校验) | Ring-Inflation SDP / Eq. (9) 上界 | 欧氏纯态催化最小单边容量 $c_{\min}^{\mathrm{Eucl}}$ | 物理判定（单拷贝 LOSR vs. 渐近催化 SLOCC） |
-| :--- | :---: | :---: | :---: | :---: | :--- |
-| $`\lvert\mathrm{GHZ}_2\rangle`$ | $2 \subset 4$ | `0.500000` | `0.683018` ($\frac{1+\sqrt{3}}{4}$) | `0.500000` ebit | 绝对单拷贝禁区；纯态渐近需每边 $0.5$ ebit (总和 $1.5$) |
-| $`\lvert W_3\rangle`$ | $2 \subset 4$ | `0.666667` | `0.760217` (SCS SDP) | `[0.459148, 0.500000]` ebit | 绝对单拷贝禁区；border-SLOCC 可由 $`\mathrm{GHZ}_2`$ 退化 |
-| $`\lvert\mathrm{GHZ}_4\rangle`$ | $4$ | `0.500000` | `0.855226` (Navascués Eq. 9) | `1.000000` ebit | 绝对单拷贝禁区；可由 $RC_6$ 渐近提纯 (1:1) |
-| $`\lvert RC_6\rangle`$ | $4$ | `1.000000` | `1.000000` (可精确制备) | `1.000000` ebit | 位于 $\Delta_I$；但从 $`\mathrm{GHZ}_4`$ 逆制备需 $1.125$ 倍代价 |
-| $`\lvert\mathrm{AME}(6,2)\rangle`$ | $4$ | `0.500000` | — (6 夸特高维待解) | `1.000000` ebit | 20 个三体边熵全为 $3.000000$ bits；单拷贝 $\Delta_C$ 之外 |
+| 目标量子态 | 局域维数 | $\mu^2$ (See-Saw 校验) | Navascués Eq. (9) 解析上界 | Ring-Inflation SDP 上界 | 欧氏纯态催化最小单边容量 $c_{\min}^{\mathrm{Eucl}}$ | 物理判定（单拷贝 LOSR vs. 渐近催化 SLOCC） |
+| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| $`\lvert\mathrm{GHZ}_2\rangle`$ | $2 \subset 4$ | `0.500000` | `0.9372` ($\frac{4}{33}(6+\sqrt{3})$) | `0.683018` ($\frac{1+\sqrt{3}}{4}$) | `0.500000` ebit | 绝对单拷贝禁区；纯态渐近需每边 $0.5$ ebit (总和 $1.5$) |
+| $`\lvert W_3\rangle`$ | $2 \subset 4$ | `0.666667` | — | `0.760217` (SCS SDP) | `[0.459148, 0.500000]` ebit | 绝对单拷贝禁区；border-SLOCC 可由 $`\mathrm{GHZ}_2`$ 退化 |
+| $`\lvert\mathrm{GHZ}_4\rangle`$ | $4$ | `0.500000` | `0.855226` | — | `1.000000` ebit | 绝对单拷贝禁区；可由 $RC_6$ 渐近提纯 (1:1) |
+| $`\lvert RC_6\rangle`$ | $4$ | `1.000000` | — | `1.000000` (可精确制备) | `1.000000` ebit | 位于 $\Delta_I$；但从 $`\mathrm{GHZ}_4`$ 逆制备需 $1.125$ 倍代价 |
+| $`\lvert\mathrm{AME}(6,2)\rangle`$ | $4$ | `0.500000` | — | — (6 夸特高维待解) | `1.000000` ebit | 20 个三体边熵全为 $3.000000$ bits；单拷贝 $\Delta_C$ 之外 |
 
 ![基准三体态保真度与 (c_edge, V) 二维联合相图](fig3_state_prep_inflation_vs_euclidean.png)
 
@@ -343,9 +343,9 @@ $$
 > **定理 6（张量渐近谱无法直接充当无维度约束 C/Q 判据的三重物理根源）**
 > 1. **代数符号秩 vs. 非负/半正定锥的“正定性擦除”**：
 >    将两量子比特贝尔态密度矩阵 $\rho_{\Phi^+}$ 展开到 4 维实算符正交基 $`O_0 = |0\rangle\langle 0|,\; O_1 = |1\rangle\langle 1|,\; O_2 = \frac{|0\rangle\langle 1|+|1\rangle\langle 0|}{\sqrt{2}},\; O_3 = \frac{|0\rangle\langle 1|-|1\rangle\langle 0|}{\sqrt{2}}`$ 中，得 $`\rho_{\Phi^+} = \frac{1}{2}\sum_{\mu=0}^3 O_\mu \otimes O_\mu`$。由于 $`O_2, O_3`$ 含有**负矩阵元**，令节点局部张量为 $`W_{a, \mu_k, \mu_i} = \frac{1}{2}\mathrm{Tr}[E_a(O_{\mu_k} \otimes O_{\mu_i})]`$，即可构造出对**一切 $u^2 \in [0, 1]$ 均与 $P_{\mathrm{Renou}}(u)$ 精确相等（实测 $\ell_1$ 误差 $1.38\times 10^{-16} \sim 3.76\times 10^{-16}$）的 2-bit/边（$m=4$）实符号伪经典网络模型**！Strassen–OpenAI 谱体系允许实/复域上任意可逆线性基变换（$\mathrm{GL}$），从而彻底擦除了经典局域隐变量理论的命脉——**概率非负性（$P_A(a|\beta,\gamma) \ge 0$）**与量子理论的**半正定锥（$\mathrm{PSD}$）**。
->    - **精细数值检验与关键物理辨析**（图 4 右）：采用参数层级嵌入（$m=2 \hookrightarrow 4 \hookrightarrow 6$）与解析梯度双向同伦搜索后，非负经典三局域模型在 $u^2 = 0.50$ 精确收敛（$m=4$ 误差 $7.65\times 10^{-5}$，$m=6$ 误差 $2.90\times 10^{-5}$），并在整个区间形成严格单调（$m=6 \le m=4 \le m=2$）的平滑拱形残差带（$m=4, 6$ 在 $u^2 = 0.68$ 处峰值约 $0.0245 / 0.0235$，在 $u^2 = 0.785$ 处约 $0.0221 / 0.0221$，在 $u^2 = 0.82$ 处约 $0.0205 / 0.0204$，在 $u^2 = 0.90$ 处约 $0.0170 / 0.0170$，至 $u^2 = 0.99$ 处渐近贴近精确经典点 $m=2$ 的 $0.0020$）。这里必须做出**严格的两区物理区分**：
->      - 在 **$u^2 \in (0.50, 0.785)$ 经典可能区**：$m=4, 6$ 仍存在 $\sim 0.01\text{–}0.024$ 残差，反映的是**有限经典字母表维度（$m \le 6$）的模型刚性**（理论上不排除 $m \gg 6$ 存在零误差经典模型）；
->      - 在 **$u^2 > u^2_{\max} \approx 0.7850$ 真非定域区**：Renou et al. (2019) 已严格证明对**任意大经典隐变量维数 $m \to \infty$** 均不存在任何非负经典三局域模型——正是这片区域的非零残差（相对 $m=4$ 实符号网络全程 $\sim 10^{-16}$ 的零误差）才真正敲定了无可逾越的**“正定锥鸿沟”**！
+>    - **精细数值检验与两区严格区分**（图 4 右）：采用参数层级嵌入（$m=2 \hookrightarrow 4 \hookrightarrow 6$）与解析梯度双向同伦搜索后，非负经典三局域模型在 $u^2 = 0.50$ 精确收敛（$m=4$ 误差 $7.65\times 10^{-5}$，$m=6$ 误差 $2.90\times 10^{-5}$），并在整个区间形成严格单调（$m=6 \le m=4 \le m=2$）的平滑拱形残差带（$m=4, 6$ 在 $u^2 = 0.68$ 处峰值约 $0.0245 / 0.0235$，在 $u^2 = 0.785$ 处约 $0.0221 / 0.0221$，在 $u^2 = 0.82$ 处约 $0.0205 / 0.0204$，在 $u^2 = 0.90$ 处约 $0.0170 / 0.0170$，至 $u^2 = 0.99$ 处渐近贴近精确经典点 $m=2$ 的 $0.0020$）。这里必须做出**严谨的论证边界区分**：
+>      - 在 **$u^2 \in (0.50, 0.785)$ 非定域性未获证明区**：目前在理论上既未证明该区可经典实现，也尚未普遍证明其非定域（事实上，LHV-Net 神经网络oracle数值搜索 `[1907.10552]` 暗示该区间很大一部分大概率同样非定域，而 Renou–Beigi 的 token-counting 刚性框架 `[2202.00905]` 亦正朝此方向推进）。因此，$m=4, 6$ 在此区间呈现的 $\sim 0.01\text{–}0.024$ 残差的物理解释尚不确定——它既可能源于有限字母表（$m \le 6$）容量不足，也可能本身即反映了真非定域性；
+>      - 在 **$u^2 > u^2_{\max} \approx 0.7850$ 严格非定域区**：Renou et al. (2019) 已严格证明对**任意大经典隐变量维数 $m \to \infty$** 均不存在任何非负经典三局域模型——正是这片区域的非零残差（相对 $m=4$ 实符号网络全程 $\sim 10^{-16}$ 的零误差）才无条件敲定了代数符号秩与非负概率锥之间不可逾越的**“正定锥鸿沟”**！
 > 2. **并行多拷贝编码（$G^{\otimes m}$） vs. 不可克隆重连（Non-Fan-Out Inflation）**：
 >    OpenAI 渐近谱的多拷贝极限 $\lim_{m\to\infty} \frac{1}{m}H(T^{\otimes m})$ 是在**固定因果图拓扑下将 $m$ 份网络严格并行堆叠**，并允许每一方对收到的全部 $m$ 份量子系统实施**联合纠缠线性操作（Joint Entangling Operations across copies）**；而在 Wolfe et al. (2021) `[1909.10519]` 的**量子膨胀（Quantum Inflation）**中，假想实验禁止跨拷贝的联合测量，而是拆散原网络并将多份独立量子源**交叉重连（Rewiring）**到同一观察者的多份副本仪器上：
 >    - **经典扇出膨胀（Fan-Out Inflation）**允许复制同一经典隐变量 $\alpha^{(1)}$ 到多个测量装置，量子力学（受量子不可克隆定理制约）可以违背其不等式；
@@ -374,7 +374,7 @@ flowchart TD
 
 ![Renou 分布族 CVZ 饱和、Token 手性跃迁与经典非负锥 vs 代数符号秩鸿沟](fig4_renou_rgb4_chiral_spectrum.png)
 
-*(图 4：左图展示 Renou 分布族 $P_{\mathrm{Renou}}(u)$ 在 $u^2 \in [0.50, 0.99]$ 上振幅谱价 $H/(P/2) \equiv 2$、概率 CVZ 量子泛函全程数值饱和于 $2.00000$，以及 Token 扇区在 $u^2=0.5$ 处的 $`\log_2 3 \to \log_2 3 + 1/3`$ 手性跃迁（注：Token 红色曲线绘制的是经 Strassen 紧致定理严格锁定的**解析闭式值**，非数值拟合输出）；右图清晰展示“正定锥鸿沟”：2-bit ($m=4$) 实符号张量网络 $\ell_1$ 误差全程保持 $10^{-16}$ 机器精度，而受限于非负概率约束的经典三局域模型（$m=2,4,6$）经层级嵌入双向同伦优化后平滑呈现 $m=6 \le m=4 \le m=2$ 单调性——$u^2 \in (0.50, 0.785)$ 的 $\sim 0.02$ 拱形残差源于 $m \le 6$ 有限字母表刚性，而 $u^2 > 0.785$ 的非零残差则在 Renou $m \to \infty$ 不可实现定理下印证了代数符号秩与非负概率锥的本质分化。)*
+*(图 4：左图展示 Renou 分布族 $P_{\mathrm{Renou}}(u)$ 在 $u^2 \in [0.50, 0.99]$ 上振幅谱价 $H/(P/2) \equiv 2$、概率 CVZ 量子泛函全程数值饱和于 $2.00000$，以及 Token 扇区在 $u^2=0.5$ 处的 $`\log_2 3 \to \log_2 3 + 1/3`$ 手性跃迁（注：Token 红色曲线绘制的是经 Strassen 紧致定理严格锁定的**解析闭式值**，非数值拟合输出）；右图清晰展示“正定锥鸿沟”：2-bit ($m=4$) 实符号张量网络 $\ell_1$ 误差全程保持 $10^{-16}$ 机器精度，而受限于非负概率约束的经典三局域模型（$m=2,4,6$）经层级嵌入双向同伦优化后平滑呈现 $m=6 \le m=4 \le m=2$ 单调性——$u^2 \in (0.50, 0.785)$（非定域性未获证明区）的 $\sim 0.02$ 拱形残差物理解释尚待确定，而 $u^2 > 0.785$ 的非零残差则在 Renou $m \to \infty$ 不可实现定理下无条件印证了代数符号秩与非负概率锥的本质分化。)*
 
 ---
 
@@ -388,7 +388,7 @@ flowchart TD
 
 ### 5.1 关键物理结论与未来开放方向
 
-1. **几何不变量与因果膨胀的“正交互补”架构**：OpenAI（2026）的张量欧氏几何（结合伴随工作 `[27]` 的矩形矩阵乘法指数刻画）为量子网络提供了此前缺失的**非凸、维度敏感、催化不变的容量下界体系**（以 $`\mathcal{D}_3`$ 透镜与 $C_4$ 勾股边界为代表）；它与 Wolfe–Navascués 量子膨胀的结合自然构成完整的二维物理相图，分别锁住“信道资源容量”和“概率正定单配性”。
+1. **几何不变量与因果膨胀的“正交互补”架构**：OpenAI（2026）的张量欧氏几何（结合伴随工作 `[27]` 及 Vassilevska Williams 等后续工作确认的矩形矩阵乘法指数刻画）为量子网络提供了此前缺失的**非凸、维度敏感、催化不变的容量下界体系**（以 $`\mathcal{D}_3`$ 透镜与 $C_4$ 勾股边界为代表）；它与 Wolfe–Navascués 量子膨胀的结合自然构成完整的二维物理相图，分别锁住“信道资源容量”和“概率正定单配性”。
 2. **两项开放数学问题**：
    - **猜想 1（三体透镜内部可实现性）**：$`\mathcal{D}_3`$ 是否严格等于 $\mathcal{L}$（即 $\mathcal{L}$ 内部每一点均由单个归一化谱点实现），抑或存在只能由谱点凸包逼近而无法由单点实现的内部空洞？
    - **猜想 2（“正定渐近谱”构造）**：既然 Strassen 谱在实/复线性域 $\mathrm{GL}$ 上无法看见 Renou 非定域性，构造**保半正定锥的 Strassen 谱（即在映射限制中只允许 CPTP / 完全正映射，而非任意线性矩阵）**，或将 OpenAI 的均值宽度测试植入 Navascués 环形膨胀的算符关联矩阵上，有望在“有限边容量 + 真非定域性”的联合区域内导出解析化的**欧氏网络 Bell 不等式**。
@@ -405,6 +405,7 @@ flowchart TD
 - **OpenAI 主论文 (2026)**：OpenAI, *Euclidean geometry in the asymptotic spectrum of tensors*, Preprint (November 24, 2026); accompanying Lean 4 formalization (`TriangleSemiperimeter.lean`, `FlatLaw.lean`, `SpectralFlatLaw.lean`).
 - **`[24]`**：OpenAI, *An Upper Bound of 9/4 for the Matrix Multiplication Exponent*, companion preprint cited as Ref. `[24]` in the OpenAI main paper (2026).
 - **`[27]`**：OpenAI, *The matrix multiplication exponent is nine fourths*, companion preprint cited as Ref. `[27]` in the OpenAI main paper (2026); Lean 4 specification in `ComparatorChallenges/MatrixExponent.lean` (indexed in `OAI-lean-docs-107.md`).
+- **Vassilevska Williams (2026)**：V. Vassilevska Williams, *The exponents for rectangular matrix multiplication are also tight*, MIT CSAIL note (2026), [people.csail.mit.edu/virgi/rectangularmultopt.pdf](https://people.csail.mit.edu/virgi/rectangularmultopt.pdf)（独立证明了任意域上矩形矩阵乘法指数的匹配下界、$\alpha = 1/2$ 与 $(1,k,1)$ 指数 $`1+k+\frac{1}{4k}`$，与 Uznański 及 Amanov–van den Berg–Zuiddam 的上界及 `[27]` 的闭式公式吻合）。
 - **`[38]`**：V. Strassen, *Degeneration and complexity of bilinear maps: some asymptotic spectra*, J. Reine Angew. Math. **413**, 127–180 (1991).
 - **CVZ (2023)**：M. Christandl, P. Vrana, and J. Zuiddam, *Universal points in the asymptotic spectrum of tensors*, J. Amer. Math. Soc. **36**, 31–79 (2023), [arXiv:1709.07851](https://arxiv.org/abs/1709.07851).
 - **Vrana & Christandl (2015)**：P. Vrana and M. Christandl, *Asymptotic entanglement transformation between W and GHZ states*, J. Math. Phys. **56**, 022204 (2015), [arXiv:1310.3244](https://arxiv.org/abs/1310.3244).
@@ -413,7 +414,9 @@ flowchart TD
 ### 量子网络非定域性、多体纠缠与量子膨胀
 
 - **`[1905.04902]`**：M.-O. Renou, E. Bäumer, S. Boreiri, N. Brunner, N. Gisin, and S. Beigi, *Genuine Quantum Nonlocality in the Triangle Network*, Phys. Rev. Lett. **123**, 140401 (2019), [arXiv:1905.04902](https://arxiv.org/abs/1905.04902).
+- **`[1907.10552]`**：T. Kriváchy, Y. Cai, D. Cavalcanti, A. Tavakoli, N. Gisin, and N. Brunner, *A neural network oracle for quantum nonlocality problems in networks*, npj Quantum Inf. **6**, 70 (2020), [arXiv:1907.10552](https://arxiv.org/abs/1907.10552).
 - **`[1909.10519]`**：E. Wolfe, A. Pozas-Kerstjens, M. Grinberg, D. Rosset, A. Acín, and M. Navascués, *Quantum Inflation: A General Approach to Quantum Causal Compatibility*, Phys. Rev. X **11**, 021043 (2021), [arXiv:1909.10519](https://arxiv.org/abs/1909.10519).
 - **`[2002.02773]`**：M. Navascués, E. Wolfe, D. Rosset, and A. Pozas-Kerstjens, *Genuine Network Multipartite Entanglement*, Phys. Rev. Lett. **125**, 240505 (2020), [arXiv:2002.02773](https://arxiv.org/abs/2002.02773).
 - **`[2002.03970]`**：T. Kraft, S. Designolle, C. Ritz, N. Brunner, O. Gühne, and M. Huber, *Quantum Entanglement in the Triangle Network*, Phys. Rev. A **103**, L060401 (2021), [arXiv:2002.03970](https://arxiv.org/abs/2002.03970).
 - **`[2104.10700]`**：A. Tavakoli, A. Pozas-Kerstjens, M.-X. Luo, and M.-O. Renou, *Bell nonlocality in networks*, Rep. Prog. Phys. **85**, 056001 (2022), [arXiv:2104.10700](https://arxiv.org/abs/2104.10700).
+- **`[2202.00905]`**：M.-O. Renou and S. Beigi, *Network Nonlocality via Rigidity of Token-Counting and Color-Matching*, Phys. Rev. A **105**, 022408 (2022), [arXiv:2202.00905](https://arxiv.org/abs/2202.00905).
