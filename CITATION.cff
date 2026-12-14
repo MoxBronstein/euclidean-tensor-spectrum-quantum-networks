@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use or cite this public research record and reproducible code, please cite it using the metadata below."
+type: software
+title: "Euclidean Geometry in the Asymptotic Spectrum of Tensors and Quantum Network Nonlocality"
+version: "2.1"
+date-released: "2026-12-14"
+authors:
+  - alias: "Moxb"
+    name-particle: "MoxBronstein"
+repository-code: "https://github.com/MoxBronstein/euclidean-tensor-spectrum-quantum-networks"
+url: "https://github.com/MoxBronstein/euclidean-tensor-spectrum-quantum-networks"
+license: MIT
+keywords:
+  - quantum network nonlocality
+  - asymptotic spectrum of tensors
+  - Euclidean geometry
+  - quantum inflation
+  - matrix multiplication exponent
+  - Renou triangle distribution
+abstract: >-
+  A curated public research record (AI-assisted mathematical derivations and numerical experiments,
+  independently reproduced and verified) bridging OpenAI's Euclidean geometry in the asymptotic spectrum
+  of tensors and rectangular matrix multiplication exponents with quantum network state preparation,
+  Renou/RGB4 nonlocality, and Wolfe-Navascues quantum inflation.

@@ -32,14 +32,22 @@
 1. **主论文证明了什么**：
    - **Theorem 1.1 & Theorem 5.3**（Section 1, p. 2；Section 5.2, pp. 25–27）：对任意实 Hilbert 空间有限放置，共享 $q$ 值标签 $\Delta_S(q)$ 的欧氏谱价等于其凸包归一化高斯均值宽度 $W(S)\log_2 q$；平面凸多边形退化为半周长 $\frac{1}{2}\mathrm{per}(\mathrm{conv}(x))$。
    - **Section 5.1**（pp. 24–25）与 `TriangleSemiperimeter.lean`（L25–L35，`two_le_sum_wire_logs`）：通过将维度 $2r$ 的三条边线张量限制到基于 Behrend/Salem–Spencer 无 3-AP 集合的维度 $r^2$（渐近 $r^{2-o(1)}$）公共对角，在任意域上对任意归一化 3-方谱点严格证得**平直下底面**：
-     $$D_{AB} + D_{BC} + D_{CA} \ge 2.$$
+
+$$
+D_{AB} + D_{BC} + D_{CA} \ge 2.
+$$
+
    - **Theorem 4.3 & Lemma 4.4**（Section 4.3, pp. 21–22）：证明完备测地谱空间满足 Alexandrov **CAT(0)** 非正曲率（平方中点不等式 Eq. (4.3)、CAT(0) 不等式 Eq. (4.4) 与四边形四点不等式 Eq. (4.5)）。
    - **Lemma 2.2**（Section 2.4, p. 9）：Strassen 渐近谱比较引理（将所有谱点上的严格不等式转化为张量幂的渐近限制）。
 2. **主论文未证明什么**：
    - **全篇未陈述也未证明**矩阵乘法指数 $\omega=9/4$、矩形矩阵乘法指数闭式公式 $\omega(x,y,z)$ 或对偶指数 $\alpha=1/2$。主论文仅在 **Section 1.2**（p. 3）及 **References**（p. 85）中引用伴随预印本 **`[24]`**（*An Upper Bound of 9/4 for the Matrix Multiplication Exponent*）和 **`[27]`**（*The matrix multiplication exponent is nine fourths*）。
 3. **草稿引用是否属于擅自外推？**
    - **否。** 核对伴随文档 `OAI-lean-docs-107.md`（L12–L26）可见，OpenAI 团队在伴随项目 `ComparatorChallenges/MatrixExponent.lean`（`#L106-L131`）与 `[27]` 中已经明确给出并形式化陈述了**任意域 $F$ 上**的精确矩形公式（排序 $x \ge y \ge z > 0$）：
-     $$\omega(F; a, b, c) = x + y + \frac{\big[\max\big(0, (x+y)z - xy\big)\big]^2}{4xyz}, \qquad \alpha(F) = \frac{1}{2}.$$
+
+$$
+\omega(F; a, b, c) = x + y + \frac{\big[\max\big(0, (x+y)z - xy\big)\big]^2}{4xyz}, \qquad \alpha(F) = \frac{1}{2}.
+$$
+
    - 草稿第 82 行准确标注了 `OAI-lean-docs-107.md` 来源；但在**定理 1 叙述及论文引用规范**上，应明确说明主论文 PDF 自身并未证明该公式（当前目录亦缺 `[27]` 正文 PDF），而 Virginia Vassilevska Williams 的 MIT 后续论文 *The exponents for rectangular matrix multiplication are also tight*（`https://people.csail.mit.edu/virgi/rectangularmultopt.pdf`）已独立证明匹配下界、$\alpha=1/2$ 与 $(1,k,1)$ 指数 $`1+k+\frac{1}{4k}`$（配合 Uznański 及 Amanov–van den Berg–Zuiddam 的上界），构成该闭式公式的独立数学佐证。
 
 ---
@@ -50,23 +58,51 @@
 
 1. **Legendre–Fenchel 对偶与上穹顶的精确等价性**：
    由 Strassen 渐近谱基本定理（主论文 Lemma 2.2 的对称形式），任意归一化 3-方谱点对应的线价三元组 $`D = (D_1, D_2, D_3) \in [0, 1]^3`$ 必须满足：对一切 $x, y, z > 0$，
-   $$x D_1 + y D_2 + z D_3 \le \omega(x, y, z).$$
+
+$$
+x D_1 + y D_2 + z D_3 \le \omega(x, y, z).
+$$
+
    记 $x \ge y \ge z > 0$。若 $(x+y)z \le xy$，则 $`\omega(x,y,z) = x+y \ge xD_1 + yD_2 + zD_3`$ 仅等价于 $`(D_1,D_2,D_3) \in [0,1]^3`$（若 $`D_1=D_2=1`$ 且 $D_3>0$ 则会超出 $x+y$，对应下述角不等式在边界的退化）。  
    在弯曲锥区 $(x+y)z > xy$（等价于 $`\frac{1}{z} < \frac{1}{x} + \frac{1}{y}`$）内，将 $\omega(x,y,z)$ 展开为完全对称形式：
-   $$\omega(x,y,z) = x + y + \frac{((x+y)z - xy)^2}{4xyz} = \frac{x+y+z}{2} + \frac{1}{4}\left(\frac{xy}{z} + \frac{yz}{x} + \frac{zx}{y}\right).$$
+
+$$
+\omega(x,y,z) = x + y + \frac{((x+y)z - xy)^2}{4xyz} = \frac{x+y+z}{2} + \frac{1}{4}\left(\frac{xy}{z} + \frac{yz}{x} + \frac{zx}{y}\right).
+$$
+
    作正变量替换 $x = qr,\; y = rp,\; z = pq$（其中 $p,q,r > 0$），则 $(x+y)z > xy \iff p + q > r$（因 $x \ge y \ge z \iff r \ge q \ge p$，即 $(p,q,r)$ 构成严格三角形三边长）。代入不等式 $`4(\omega - xD_1 - yD_2 - zD_3) \ge 0`$ 得二次型：
-   $$4\big(\omega(x,y,z) - xD_1 - yD_2 - zD_3\big) = (p, q, r)\, M(D)\, (p, q, r)^T \ge 0,$$
+
+$$
+4\big(\omega(x,y,z) - xD_1 - yD_2 - zD_3\big) = (p, q, r)\, M(D)\, (p, q, r)^T \ge 0,
+$$
+
    其中对称矩阵
-   $$M(D) = \begin{pmatrix} 1 & 1-2D_3 & 1-2D_2 \\ 1-2D_3 & 1 & 1-2D_1 \\ 1-2D_2 & 1-2D_1 & 1 \end{pmatrix}.$$
+
+$$
+M(D) = \begin{pmatrix} 1 & 1-2D_3 & 1-2D_2 \\ 1-2D_3 & 1 & 1-2D_1 \\ 1-2D_2 & 1-2D_1 & 1 \end{pmatrix}.
+$$
+
    令 $`\theta_k = \arcsin\sqrt{D_k} \in [0, \pi/2]`$，则 $`1 - 2D_k = \cos(2\theta_k)`$。
    - **充分性**：若 $`\theta_1 + \theta_2 + \theta_3 \le \pi`$，因 $\theta_k \in [0,\pi/2]$，必可存在 $`\tilde{\theta}_k \ge \theta_k`$（位于 $[0,\pi/2]$）满足 $`\tilde{\theta}_1 + \tilde{\theta}_2 + \tilde{\theta}_3 = \pi`$（至少在 $`\theta_1+\theta_2+\theta_3 \ge \pi/2`$ 时，令对应角增大使和为 $\pi$；其实当 $`\theta_1+\theta_2+\theta_3 = \pi`$ 时取 $`v_1,v_2,v_3 \in \mathbb{R}^2`$ 为夹角为 $2\theta_k$ 的单位向量，即 $M(\tilde{D})$ 为 3 个单位向量的 Gram 矩阵，故半正定；且由 $`D_k \le \tilde{D}_k`$ 立刻有 $`xD_1+yD_2+zD_3 \le x\tilde{D}_1+y\tilde{D}_2+z\tilde{D}_3 \le \omega(x,y,z)`$）。
    - **必要性**：取 $(p,q,r)$ 满足三角不等式且使得 $M(D)$ 极小化，若 $`\theta_1 + \theta_2 + \theta_3 > \pi`$，记 $`\Theta = \theta_1+\theta_2+\theta_3 \in (\pi, \frac{3\pi}{2}]`$，则可显式取
-     $$p = \sin(2\theta_1) \text{ 等？}$$
+
+$$
+p = \sin(2\theta_1) \text{ 等？}
+$$
+
      更直接地：因 $D \in [0,1]^3$ 且若取 $`(\theta_1,\theta_2,\theta_3)`$ 使得 $\sum\theta_k > \pi$，把每个 $\theta_k$ 同比例缩减或直接取满足 $`\tilde{\theta}_1+\tilde{\theta}_2+\tilde{\theta}_3 = \pi`$ 且 $`\tilde{\theta}_k < \theta_k`$（当任意两个 $\theta$ 之和至少为 $\pi/2$ 时总是可行；若存在 $`\theta_i+\theta_j < \pi/2`$ 则三者之和不可能 $> \pi$，因为 $\theta_k \le \pi/2$！）。对该内缩点 $`\tilde{D} < D`$，存在三角形 $(p,q,r)$ 满足 $`p : q : r = \sin(2\tilde{\theta}_1) : \sin(2\tilde{\theta}_2) : \sin(2\tilde{\theta}_3)`$（事实上取 $`p = \sin(2\tilde{\theta}_1)`$ 等仅在锐角时成立；一般地取核向量 $(p,q,r)$ 对应单位圆上三向量之和为 0 的正系数组合：$`\sin(2\tilde{\theta}_1), \sin(2\tilde{\theta}_2), \sin(2\tilde{\theta}_3)`$ 若全非负对应 $`2\tilde{\theta}_k \le \pi`$，由于 $`\tilde{\theta}_k \in (0,\pi/2)`$ 恒成立！从而 $`2\tilde{\theta}_1 + 2\tilde{\theta}_2 + 2\tilde{\theta}_3 = 2\pi`$ 正好是一个真三角形的内角或外角，且 $p,q,r > 0$ 自动满足 $p+q>r$ 等全部三角不等式！）。在此 $(p,q,r)$ 上：
-     $$(p,q,r)\,M(\tilde{D})\,(p,q,r)^T = 0 \implies x\tilde{D}_1 + y\tilde{D}_2 + z\tilde{D}_3 = \omega(x,y,z),$$
+
+$$
+(p,q,r)\,M(\tilde{D})\,(p,q,r)^T = 0 \implies x\tilde{D}_1 + y\tilde{D}_2 + z\tilde{D}_3 = \omega(x,y,z),
+$$
+
      从而由 $`D_k > \tilde{D}_k`$ 严格得到 $`x D_1 + y D_2 + z D_3 > \omega(x,y,z)`$，矛盾！
    - **结论**：
-     $$\Big\{D \in [0,1]^3 : \forall x,y,z > 0,\; x D_1 + y D_2 + z D_3 \le \omega(x,y,z)\Big\} \;=\; \Big\{D \in [0,1]^3 : \sum_{e=1}^3 \arcsin\sqrt{D_e} \le \pi\Big\}.$$
+
+$$
+\Big\{D \in [0,1]^3 : \forall x,y,z > 0,\; x D_1 + y D_2 + z D_3 \le \omega(x,y,z)\Big\} \;=\; \Big\{D \in [0,1]^3 : \sum_{e=1}^3 \arcsin\sqrt{D_e} \le \pi\Big\}.
+$$
+
    草稿第 85–87 行的支撑点参数化与等价恒等式亦完全无误。
 
 2. **推论 1.1（$\triangle(1,1,z)$ 往返催化效率）核验**：
@@ -93,7 +129,11 @@
 
 3. **【需降级为猜想】断言集合精确相等 $`\mathcal{D}_3 = \mathcal{L}`$**  
    - **缺口所在**：记透镜集合为
-     $$\mathcal{L} := \Big\{ D \in [0,1]^3 : \sum_e D_e \ge 2 \;\;\text{且}\;\; \sum_e \arcsin\sqrt{D_e} \le \pi \Big\}.$$
+
+$$
+\mathcal{L} := \Big\{ D \in [0,1]^3 : \sum_e D_e \ge 2 \;\;\text{且}\;\; \sum_e \arcsin\sqrt{D_e} \le \pi \Big\}.
+$$
+
      根据正文中已有的工具：
      - 由 $\sum D_e \ge 2$ 与 $\omega(x,y,z)$ 对偶不等式，严格证得 $`\mathcal{D}_3 \subseteq \mathcal{L}`$；
      - 另一方面，主论文 Theorem 1.1/5.3 实现了下底面，而 `[27]` 实现了任意正权重 $(x,y,z)$ 极值处的上穹顶支撑点，由 Krein–Milman 定理可严格推出**闭凸包相等**：$`\mathrm{conv}(\mathcal{D}_3) = \mathcal{L}`$。
@@ -112,7 +152,11 @@
 3. 将输出态的 3 个量子态编号 $(a,b,c)$ 按 2-bit 索引奇偶校验分类（$\uparrow, \downarrow$ 对应奇校验位 $|01\rangle,|10\rangle$；$`\chi_0, \chi_1`$ 对应偶校验位 $|00\rangle,|11\rangle$）：
    - 0 个 $\chi$（全为 $\uparrow/\downarrow$）或 2 个 $\chi$ 的组合，因三边总计 $(k\oplus i)+(i\oplus j)+(j\oplus k) \equiv 0 \pmod 2$，其振幅恒为 $0$。
    - 恰好含 1 个 $\chi$ 与 1 个 $\uparrow$、1 个 $\downarrow$ 的 12 个组合，在 $P_{\mathrm{Renou}}(u) = |A(u)|^2$ 上按权重 $`w(\uparrow)=w(\downarrow)=0,\; w(\chi_0)=w(\chi_1)=1`$ 做环面退化（令 $`|\chi_\ell\rangle \mapsto \epsilon |\chi_\ell\rangle`$，提取 $\epsilon^1$ 主部，注意这是主论文 **Lemma 2.1** 下容许的张量退化），精确得到 $T_{\mathrm{token}}(u)$：
-     $$8\, T_{\mathrm{token}}(u) = \big(|\uparrow,\downarrow,e_+\rangle + |\downarrow,e_+,\uparrow\rangle + |e_+,\uparrow,\downarrow\rangle\big) + \big(|\uparrow,e_-,\downarrow\rangle + |e_-,\downarrow,\uparrow\rangle + |\downarrow,\uparrow,e_-\rangle\big),$$
+
+$$
+8\, T_{\mathrm{token}}(u) = \big(|\uparrow,\downarrow,e_+\rangle + |\downarrow,e_+,\uparrow\rangle + |e_+,\uparrow,\downarrow\rangle\big) + \big(|\uparrow,e_-,\downarrow\rangle + |e_-,\downarrow,\uparrow\rangle + |\downarrow,\uparrow,e_-\rangle\big),
+$$
+
      其中 $`|e_+\rangle = u^2|\chi_0\rangle + v^2|\chi_1\rangle`$，$`|e_-\rangle = v^2|\chi_0\rangle + u^2|\chi_1\rangle`$。
 4. 耦合矩阵 $`\begin{pmatrix} u^2 & v^2 \\ v^2 & u^2 \end{pmatrix}`$ 的行列式为 $u^4 - v^4 = u^2 - v^2 = 2u^2 - 1$。
    - 当 $u^2 \neq 1/2$（即**包括** $u^2 \in (1/2, 1]$，也包括 $u^2 \in [0, 1/2)$），$`|e_+\rangle, |e_-\rangle`$ 线性无关，$T_{\mathrm{token}}(u)$ 在局域 $`\mathrm{GL}_4^{\otimes 3}`$ 变换下精确同构于 6 项张量 $T_{\mathrm{chir}}$。
@@ -131,7 +175,11 @@
    - Strassen 紧致张量定理（Strassen 1991 `[38]`, **Theorem 5.3**）要求支集 $\Phi \subseteq A \times B \times C$ 存在**分别单射**的整数函数 $\alpha: A \to \mathbb{Z},\; \beta: B \to \mathbb{Z},\; \gamma: C \to \mathbb{Z}$ 满足 $\alpha(a) + \beta(b) + \gamma(c) = 0$（对所有 $(a,b,c) \in \Phi$）。
    - 草稿给出的权重在 $\uparrow$ 与 $\downarrow$ 上取同值 $1$、在 $e_+$ 与 $e_-$ 上取同值 $-2$，**严重破坏了单射性**。如果按这组权重在多项式切片上做 Behrend / Salem–Spencer 3-AP 哈希，哈希方程 $w(a) + w(b) = 2w(c)$ 只能锁死权重元组 $(w(a), w(b), w(c)) \in \{(1,1,-2),(1,-2,1),(-2,1,1)\}$，**完全无法区分 $(\uparrow,\downarrow,e_+)$ 与 $(\downarrow,\uparrow,e_-)$ 等撞权基矢**，因此由此方法直接读出的对角速率上限只是权重的香农熵 $`h_2(1/3) = \log_2 3 - \frac{2}{3} \approx 0.9183`$ bits，远非 $\log_2 3 + 1/3$！
    - 更进一步，注意到一个几何事实：由于 $T_{\mathrm{chir}}$ 同时包含 $(\uparrow, \downarrow, e_+)$ 与 $(\downarrow, \uparrow, e_-)$，**任何在 $A,B,C$ 三方取相同映射 $`w_A=w_B=w_C=w`$ 的对称权重**都必有
-     $$w(e_+) = -(w(\uparrow)+w(\downarrow)) = w(e_-),$$
+
+$$
+w(e_+) = -(w(\uparrow)+w(\downarrow)) = w(e_-),
+$$
+
      即**三方对称权重绝对不可能单射**。草稿作者试图用对称权重一次性同时证明紧致性，在代数上行不通。
 
 2. **跳步二：缺失上界逆证明（为何速率不会超过 $\log_2 3 + 1/3$？）**  
@@ -145,9 +193,19 @@
 
 #### 第一步：构造非对称、严格单射的 Strassen 紧致权重
 在有序基 $`(\uparrow, \downarrow, e_+, e_-)`$ 上，打破三方对称性，定义三方整数映射：
-$$\alpha(\uparrow,\downarrow,e_+,e_-) = (0,\; 1,\; 2,\; 3),$$
-$$\beta(\uparrow,\downarrow,e_+,e_-) = (0,\; 3,\; 5,\; 2),$$
-$$\gamma(\uparrow,\downarrow,e_+,e_-) = (-6,\; -2,\; -3,\; -1).$$
+
+$$
+\alpha(\uparrow,\downarrow,e_+,e_-) = (0,\; 1,\; 2,\; 3),
+$$
+
+$$
+\beta(\uparrow,\downarrow,e_+,e_-) = (0,\; 3,\; 5,\; 2),
+$$
+
+$$
+\gamma(\uparrow,\downarrow,e_+,e_-) = (-6,\; -2,\; -3,\; -1).
+$$
+
 1. **严格单射性**：$\alpha$ 像集 $\{0,1,2,3\}$、$\beta$ 像集 $\{0,3,5,2\}$、$\gamma$ 像集 $\{-6,-2,-3,-1\}$ 均为 4 个互异整数，故 $\alpha,\beta,\gamma$ 均严格单射。
 2. **权重和为零验证**：逐一检验 $T_{\mathrm{chir}}$ 的全部 6 个支集三元组 $\Phi$：
    - $(\uparrow,\downarrow,e_+)$：$0 + 3 + (-3) = 0$；
@@ -162,18 +220,38 @@ $$\gamma(\uparrow,\downarrow,e_+,e_-) = (-6,\; -2,\; -3,\; -1).$$
 #### 第二步：由 Strassen (1991) 双向定理锁死精确对角提取率
 记 $\mathcal{P}(\Phi)$ 为支集 $\Phi$ 上所有 6 维概率分布 $P$ 的集合，$`P_A, P_B, P_C`$ 为其三方边际分布，$H(\cdot)$ 为二进制香农熵（bits）：
 1. **下界（Strassen 1991 `[38]`, Theorem 5.3）**：因为 $T_{\mathrm{chir}}$ 紧致（存在单射权重 $(\alpha,\beta,\gamma)$ 使 $\alpha+\beta+\gamma=0$），其渐近对角下秩（subrank）指数 $`\log_2 \underline{Q}(T_{\mathrm{chir}})`$ 满足
-   $$\log_2 \underline{Q}(T_{\mathrm{chir}}) \ge \max_{P \in \mathcal{P}(\Phi)} \min\big(H(P_A),\; H(P_B),\; H(P_C)\big).$$
+
+$$
+\log_2 \underline{Q}(T_{\mathrm{chir}}) \ge \max_{P \in \mathcal{P}(\Phi)} \min\big(H(P_A),\; H(P_B),\; H(P_C)\big).
+$$
+
 2. **上界（Strassen 1991 `[38]`, Theorem 4.1 & 下界/上支集泛函对偶）**：Strassen 对称上支集泛函 $\zeta^{(1/3,1/3,1/3)}$ 为张量渐近谱上的合法谱点（在标准基下由上界控制，取对数即给出任何渐近对角提取率的上界）：
-   $$\log_2 \underline{Q}(T_{\mathrm{chir}}) \le \log_2 \zeta^{(1/3,1/3,1/3)}(T_{\mathrm{chir}}) \le \max_{P \in \mathcal{P}(\Phi)} \frac{H(P_A) + H(P_B) + H(P_C)}{3}.$$
+
+$$
+\log_2 \underline{Q}(T_{\mathrm{chir}}) \le \log_2 \zeta^{(1/3,1/3,1/3)}(T_{\mathrm{chir}}) \le \max_{P \in \mathcal{P}(\Phi)} \frac{H(P_A) + H(P_B) + H(P_C)}{3}.
+$$
+
 3. **极值分布与唯一精确值**：考察支集 $\Phi$ 在三方置换群 $S_3$ 下的对称性：
    - 轮换操作 $(A \to B \to C \to A)$ 保持支集 $\Phi$ 不变；
    - 换位对合 $`(B \leftrightarrow C,\; e_+ \leftrightarrow e_-)`$ 亦将 $`(\uparrow,\downarrow,e_+) \leftrightarrow (\uparrow,e_-,\downarrow)`$、$`(\downarrow,e_+,\uparrow) \leftrightarrow (e_-,\downarrow,\uparrow)`$、$`(e_+,\uparrow,\downarrow) \leftrightarrow (\downarrow,\uparrow,e_-)`$，从而保持支集 $\Phi$ 不变。
    这两个操作生成完整的 $S_3$ 群并在 6 项支集 $\Phi$ 上**传递作用**。由于 $`P \mapsto \frac{1}{3}(H(P_A)+H(P_B)+H(P_C))`$ 是严格凹函数且对上述 $S_3$ 对称不变，其唯一极值分布必为 6 项上的**均匀分布** $P(t) \equiv \frac{1}{6}$。此时三方边际分布完全一致：
-   $$P_A = P_B = P_C = \left(\frac{1}{3},\; \frac{1}{3},\; \frac{1}{6},\; \frac{1}{6}\right).$$
+
+$$
+P_A = P_B = P_C = \left(\frac{1}{3},\; \frac{1}{3},\; \frac{1}{6},\; \frac{1}{6}\right).
+$$
+
    直接计算熵：
-   $$H\!\left(\frac{1}{3},\; \frac{1}{3},\; \frac{1}{6},\; \frac{1}{6}\right) = -\frac{2}{3}\log_2\frac{1}{3} - \frac{2}{6}\log_2\frac{1}{6} = \frac{2}{3}\log_2 3 + \frac{1}{3}(\log_2 3 + 1) = \log_2 3 + \frac{1}{3} \approx 1.918296\text{ bits}.$$
+
+$$
+H\!\left(\frac{1}{3},\; \frac{1}{3},\; \frac{1}{6},\; \frac{1}{6}\right) = -\frac{2}{3}\log_2\frac{1}{3} - \frac{2}{6}\log_2\frac{1}{6} = \frac{2}{3}\log_2 3 + \frac{1}{3}(\log_2 3 + 1) = \log_2 3 + \frac{1}{3} \approx 1.918296\text{ bits}.
+$$
+
    由于均匀分布使下界 $`\min(H(P_A), H(P_B), H(P_C))`$ 与上界 $`\frac{1}{3}(H(P_A)+H(P_B)+H(P_C))`$ 同时达到同一数值 $\log_2 3 + \frac{1}{3}$，上下界精确夹逼得到：
-   $$\log_2 \underline{Q}(T_{\mathrm{chir}}) \equiv \log_2 3 + \frac{1}{3}.$$
+
+$$
+\log_2 \underline{Q}(T_{\mathrm{chir}}) \equiv \log_2 3 + \frac{1}{3}.
+$$
+
    再由主论文 **Lemma 2.1**（固定放置下退化/闭包单调性，Section 2.2, p. 9）和 **Theorem 5.3**（Section 5.2, p. 25），直接推得 $u^2 \neq 1/2$ 时 $`H(T_{P_{\mathrm{Renou}}}(u); x_{\triangle}) \ge (\log_2 3 + \frac{1}{3})\frac{P}{2}`$，完全严密。
 
 ---

@@ -1,10 +1,10 @@
-# Core scientific computing & numerical optimization (Python 3.10+)
-numpy>=1.24.0
-scipy>=1.10.0
+# Core scientific computing & numerical optimization (Python 3.10+, exact locked versions)
+numpy==2.5.5
+scipy==1.18.1
 
 # Semidefinite programming (Ring-Inflation SDP in Exp 3)
-cvxpy>=1.4.0
-scs>=3.2.0
+cvxpy==1.9.4
+scs==3.3.2
 
 # Publication-grade 300-DPI plotting (Agg backend; uses Microsoft YaHei / SimHei / DejaVu Sans)
-matplotlib>=3.7.0
+matplotlib==3.11.2
