@@ -1,74 +1,74 @@
-# 几何张量谱与量子网络非定域性——渐近谱的欧氏几何支配网络关联
+# 几何张量谱与量子网络非定域性
 
 **Euclidean Geometry in the Asymptotic Spectrum of Tensors and Quantum Network Nonlocality**
 
-**维护与策展**：Moxb（GitHub: [MoxBronstein](https://github.com/MoxBronstein)）  
-**研究推导 · 数值实验 · 初稿撰写**：AI 大语言模型（多模型协作生成与交叉核验）  
-**结果核验与编辑**：Moxb  
-**日期**：2026-12-14　·　**版本**：v2.1　·　**状态**：公开研究记录（非正式发表，未经同行评议）
+**Moxb（MoxBronstein）**（via AI 大语言模型协作生成，见文首声明）  
+个人维护 · 公开研究记录（v2.2，非正式发表，未经同行评议）· 2026-12-14
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](#五快速复现-reproducibility)
 [![Status](https://img.shields.io/badge/status-research__record%20(unreviewed)-blue.svg)](paper_v2.md)
 [![PDF](https://img.shields.io/badge/PDF-paper__v2.pdf-red.svg)](paper_v2.pdf)
+[![PDF (EN)](https://img.shields.io/badge/PDF%20(EN)-paper__v2__en.pdf-red.svg)](paper_v2_en.pdf)
+[![EN](https://img.shields.io/badge/Markdown%20(EN)-paper__v2__en.md-blue.svg)](paper_v2_en.md)
 [![License](https://img.shields.io/badge/License-Code%20MIT%20%7C%20Docs%20CC--BY%204.0-lightgrey.svg)](#六许可与引用-license--citation)
 
-> **【AI 使用披露】**  
-> 本记录的研究构思、数学推导、数值实验脚本与初稿撰写由 AI 大语言模型协作生成与交叉核验；数值实验由 `run_experiments.py` 独立复算，关键断言经人工与独立脚本核验（见 [核查报告_Exp1与Exp4核心数学断言核验.md](核查报告_Exp1与Exp4核心数学断言核验.md)）。Moxb 负责选题组织、结果核验、文字编辑与公开发布，是本仓库的维护负责人。
->
-> **【诚实性与用途声明】**  
-> 本记录**不是正式发表的学术论文，未经同行评议，也不代表维护者的个人原创研究**。它是一份公开的技术研究记录，目的是让他人能够获取并复用其中的数学结论与可复现实验。本仓库为个人维护，**非 OpenAI 或任何模型团队的官方产出，亦不构成任何官方背书**。
+## 声明
+
+**AI 使用披露：** 本研究记录的研究构思、数学推导、数值实验脚本与初稿撰写由 AI 大语言模型协作生成与交叉核验；数值实验由 [run_experiments.py](run_experiments.py) 独立复算并固化于 [numerical_results.json](numerical_results.json)，关键数学断言经人工审阅与独立核验（见 [核查报告_Exp1与Exp4核心数学断言核验.md](核查报告_Exp1与Exp4核心数学断言核验.md)）。Moxb（MoxBronstein）负责选题组织、结果核验、文字编辑与公开发布，为本仓库的维护负责人。
+
+**诚实性与用途声明：** 本记录并非正式发表的学术论文，未经同行评议，亦不代表维护者的个人原创研究。它是一份公开的技术报告与可复现研究记录，旨在方便他人获取并复用其中的数学结论、对比数据与实验代码。本仓库为个人维护，非 OpenAI 或任何模型团队的官方产出，亦不构成任何官方背书。
 
 > **English Abstract**  
-> This public research record bridges the Euclidean spectral price framework of OpenAI (Nov 2026, *Euclidean geometry in the asymptotic spectrum of tensors*)—the Triangle Semiperimeter Law, Gaussian Mean-Width Law, and Shifted Crossing / CAT(0) geometry—together with the exact rectangular matrix multiplication exponent from companion work `[27]` and independent lower-bound confirmation by Vassilevska Williams (MIT), into quantum network entanglement, genuine network multiparty nonlocality (GNME), and Wolfe–Navascués quantum inflation. Key results include: (1) an exact convex-hull characterization $`\mathrm{conv}(\mathcal{D}_3) = \mathcal{L}`$ of the tripartite network spectral wire lens bounded between the flat Euclidean floor ($\sum D_e \ge 2$) and the rectangular-exponent dual dome ($\sum \arcsin\sqrt{D_e} \le \pi$), yielding a universal catalytic irreversibility ceiling $\eta_{\max} = 8/9$ with a dual phase transition at $z = \alpha = 1/2$; (2) a unified Euclidean semiperimeter bound $R_{\mathrm{SLOCC}} \equiv 2$ for arbitrary odd/even cycles $C_N$ saturated via Behrend sphere sets (vs. $N/(N-1)$ for deterministic LOCC tree packing), and a sharp Pythagorean interference Pareto arc with an asymmetric dead zone on $C_4$ cross-routing; (3) a discontinuous chiral transition at $u^2 = 1/2$ in the toric token sector of the Renou/RGB4 distribution (strictly proved via asymmetric injective Strassen weights to jump from $\log_2 3$ to $\log_2 3 + 1/3$ bits); and (4) an explicit numerical and algebraic demonstration of why $\mathrm{GL}$ asymptotic spectra erase the $`\mathbb{R}_{\ge 0}/\mathrm{PSD}`$ positivity cones required to witness dimension-free C/Q network nonlocality, motivating an orthogonal 2D phase diagram $(c_{\mathrm{edge}}, V)$.
+> This public research record bridges the Euclidean spectral price framework of OpenAI (Nov 2026, *Euclidean geometry in the asymptotic spectrum of tensors*) [1]—the Triangle Semiperimeter Law, Gaussian Mean-Width Law, and Shifted Crossing / CAT(0) geometry—together with the exact rectangular matrix multiplication exponent formula [3] and independent tightness proofs [4–6], into quantum network entanglement, genuine network multiparty nonlocality (GNME), and Wolfe–Navascués quantum inflation [12, 13]. Key results include: (1) an exact convex-hull characterization $`\mathrm{conv}(\mathcal{D}_3) = \mathcal{L}`$ of the tripartite network spectral wire lens bounded between the flat Euclidean floor ($\sum D_e \ge 2$) and the rectangular-exponent dual dome ($\sum \arcsin\sqrt{D_e} \le \pi$), yielding a universal catalytic irreversibility ceiling $\eta_{\max} = 8/9$ with a dual phase transition at $z = \alpha = 1/2$; (2) a unified Euclidean semiperimeter bound $R_{\mathrm{SLOCC}} \equiv 2$ for arbitrary odd/even cycles $C_N$ saturated via Behrend sphere sets [10] (vs. $N/(N-1)$ for deterministic LOCC tree packing), and a sharp Pythagorean interference Pareto arc with an asymmetric dead zone on $C_4$ cross-routing; (3) a discontinuous chiral transition at $u^2 = 1/2$ in the toric token sector of the Renou/RGB4 distribution [11] (proved via asymmetric injective Strassen weights [7] to jump from $\log_2 3$ to $\log_2 3 + 1/3$ bits); and (4) an explicit numerical and algebraic demonstration of why $\mathrm{GL}$ asymptotic spectra do not preserve the $`\mathbb{R}_{\ge 0}/\mathrm{PSD}`$ positivity cones required to witness dimension-free C/Q network nonlocality, motivating an orthogonal 2D phase diagram $(c_{\mathrm{edge}}, V)$.
 
 ---
 
-## 一、研究动机与核心物理发现 (Motivation & Key Findings)
+## 一、研究动机与核心结果 (Motivation & Key Findings)
 
-在无公共源的量子网络（如三角形网络、$C_4$ 路由、多节点环网）中，独立源乘积约束使可实现态与关联分布构成**非凸半代数簇**，传统二分划割与线性 Bell 不等式大量失效。本记录将张量渐近谱中的欧氏几何对数谱价 $`H(T; x) = W(S)\log_2 F_S(T)`$ 系统映射为量子网络的“边线–公共源–局域催化”资源几何字典：
+在无公共源量子网络中，独立源乘积约束使可实现态与关联分布构成非凸半代数簇，传统二分划割与线性 Bell 不等式大量失效。本记录将张量渐近谱中的欧氏几何对数谱价 $`H(T; x) = W(S)\log_2 F_S(T)`$ [1] 映射为量子网络的“边线–公共源–局域催化”几何字典：
 
-1. **Exp 1｜三体谱线透镜 $`\mathcal{D}_3 \subseteq \mathcal{L}`$ 与催化不可逆性**：  
-   纯两体三角形网络 $|\triangle(a,b,c)\rangle$ 同构于矩形矩阵乘法张量 $\langle 2^c, 2^a, 2^b\rangle$。归一化线价三元组被精确夹在欧氏平底 $\sum D_e \ge 2$ 与矩形指数对偶上穹顶 $\sum \arcsin\sqrt{D_e} \le \pi$（出自 `[27]` 并经 MIT Vassilevska Williams 独立确认匹配下界与 $\alpha=1/2$）之间。往返催化互化效率 $\eta(1,1,z)$ 在 $z=\alpha=1/2$ 与 $z=1$ 呈现双相变，全局上限锁死在 $\eta_{\max} = 8/9$。
-2. **Exp 2｜$C_4$ 勾股量子干涉相变与费米子平移交叉检验**：  
-   针对任何二分划割界均退化失效的四端子交叉流路由，二维欧氏谱平面给出紧致帕累托边界：$|t-u| \le \rho_+ \le t+u$ 内呈现勾股圆弧 $`\rho_+^2 + \rho_-^2 = 2(t^2+u^2)`$，而 $`\rho_+ < |t-u|`$ 进入干涉零增益的**非对称死区**；整数动态规划（$H=1200$）验证费米子态计数 $\log_2 D(H)/\sqrt{H} = 2.49260$ 单调逼近解析极限 $\pi/(\sqrt{3}\ln 2) \approx 2.61676$。
-3. **Exp 3｜基准态对比与 $(c_{\mathrm{edge}}, V)$ 二维联合相图**：  
-   联合 $64\times 64$ 环形膨胀 SDP（复现 `GHZ2` 阈值 $0.683018$ 与 `W3` 阈值 $0.760217$，并指出 Navascués `[2002.02773]` 原文 `0.6803` 系 `0.6830` 笔误）、See-Saw SVD $\mu^2$ 与欧氏催化下界，分离出“正定单配性边界 $V^*$”与“纯态（$V=1$）催化容量边界 $c_{\mathrm{edge}} = 0.50$”正交主导的四个物理相区；揭示 $`|RC_6\rangle \leftrightarrow |\mathrm{GHZ}_4\rangle`$ 的 $1 : 1.125$ 方向性催化不对称性。
-4. **Exp 4｜Renou / RGB4 手性谱跃迁与“正定锥鸿沟”**：  
-   量子振幅谱价恒为 $P$，Born 平方后的 Token 扇区在 $u^2=1/2$ 处从 $`T_{S_3}`$（$\log_2 3$ bits）不连续跃迁至紧致手性张量 $T_{\mathrm{chir}}$（**非对称单射权重 + Strassen 双向定理严格锁死 $\log_2 3 + 1/3$ bits**），且 CVZ 量子泛函全程饱和于 $2.00000$；另一方面，利用负算符基构造的 $m=4$ 实符号网络全程以 $\sim 10^{-16}$ 精度精确重构 $P_{\mathrm{Renou}}(u)$，而受非负概率约束的经典模型（$m=2,4,6$）不仅在非定域性未获证明区 $u^2 \in (0.50,0.785)$ 呈现 $\sim 0.02$ 拱形残差（其物理解释尚待确定，LHV-Net `[1907.10552]` 等数值工作暗示该区大概率非定域），更在 $u^2 > 0.7850$（Renou 证明对任意大 $m\to\infty$ 均无经典解）彻底暴露出代数谱与非负锥的本质鸿沟。
-5. **Exp 5｜高维正单形均值宽度与环网 $C_N$ 速率提升**：  
-   精确计算正 $(N-1)$-单形均值宽度 $W(\Delta^{N-1})$，定位 $|W_N\rangle$ 投影下界在 $k=5$ 处饱和于 $1.488111$ bits；在统一欧氏半周长框架下对比 Behrend 渐近催化 SLOCC 提纯速率（$R \equiv 2$）与确定性生成树 LOCC 打包速率（$N/(N-1)$）。
+1. **Exp 1｜三体谱线透镜 $`\mathcal{D}_3 \subseteq \mathcal{L}`$ 与催化不可逆性（定理 2、推论 2.1）**：  
+   纯两体三角形网络 $|\triangle(a,b,c)\rangle$ 同构于矩形矩阵乘法张量 $\langle 2^c, 2^a, 2^b\rangle$。归一化线价三元组被夹在欧氏平底 $\sum D_e \ge 2$ [1] 与矩形指数对偶上穹顶 $\sum \arcsin\sqrt{D_e} \le \pi$（由 [3] 声明闭式并经 [4–6] 独立确立）之间。往返催化互化效率 $\eta(1,1,z)$ 在 $z=\alpha=1/2$ 与 $z=1$ 呈现双相变，全局上限为 $\eta_{\max} = 8/9$。
+2. **Exp 2｜$C_4$ 勾股量子干涉相变与费米子平移交叉检验（定理 4）**：  
+   针对二分划割界均失效的四端子交叉流路由，二维欧氏谱平面给出紧致帕累托边界：$|t-u| \le \rho_+ \le t+u$ 内呈勾股圆弧 $`\rho_+^2 + \rho_-^2 = 2(t^2+u^2)`$，而 $`\rho_+ < |t-u|`$ 进入干涉零增益的非对称死区；整数动态规划（$H=1200$）验证费米子态计数 $\log_2 D(H)/\sqrt{H} = 2.49260$ 单调逼近解析极限 $\pi/(\sqrt{3}\ln 2) \approx 2.61676$。
+3. **Exp 3｜基准态对比与 $(c_{\mathrm{edge}}, V)$ 二维联合相图（定理 5）**：  
+   联合 $64\times 64$ 环形膨胀 SDP（复现 `GHZ2` 阈值 $0.683018$ 与 `W3` 阈值 $0.760217$，并勘正 Navascués et al. [13] 原文 `0.6803` 印刷笔误）、see-saw 迭代 $\mu^2$ 与欧氏催化下界，分离出正定单配性边界 $V^*$ 与纯态（$V=1$）催化容量边界 $c_{\mathrm{edge}} = 0.50$ 主导的四个物理相区；揭示 $`|RC_6\rangle \leftrightarrow |\mathrm{GHZ}_4\rangle`$ 的 $1 : 1.125$ 方向性催化不对等。
+4. **Exp 4｜Renou / RGB4 手性谱跃迁与正定锥差异（定理 6、定理 7）**：  
+   量子振幅谱价恒为 $P$，Born 平方后的 Token 扇区在 $u^2=1/2$ 处从 $`T_{S_3}`$（$\log_2 3$ bits）跃迁至紧致手性张量 $T_{\mathrm{chir}}$（经非对称单射权重与 Strassen 双向定理 [7] 证得 $\log_2 3 + 1/3$ bits），且 CVZ 量子泛函 [8] 数值饱和于 $2.00000$；同时 $m=4$ 实符号网络以 $\sim 10^{-16}$ 精度重构 $P_{\mathrm{Renou}}(u)$ [11]，而受非负概率约束的经典模型（$m=2,4,6$）在非定域性未获证明区 $u^2 \in (0.50,0.785)$ 呈 $\sim 0.02$ 拱形残差（其物理解释尚待确定，LHV-Net [16] 暗示该区大概率非定域），并在 $u^2 > 0.7850$（Renou 证明对任意大 $m\to\infty$ 均无经典解）确证代数谱与非负锥的分化。
+5. **Exp 5｜高维正单形均值宽度与环网 $C_N$ 速率提升（定理 3）**：  
+   计算正 $(N-1)$-单形均值宽度 $W(\Delta^{N-1})$，定位 $|W_N\rangle$ 投影下界在 $k=5$ 处饱和于 $1.488111$ bits；在统一欧氏半周长框架下对比 Behrend 渐近催化 SLOCC 提纯速率（$R \equiv 2$）与确定性生成树 LOCC 打包速率（$N/(N-1)$）。
 
 ---
 
 ## 二、结论严谨性分级表 (Rigour & Provenance Classification)
 
-为确保技术转述零歧义，下表按证明依赖层级对核心结论进行明确分级（详见 [核查报告](核查报告_Exp1与Exp4核心数学断言核验.md) 与 [paper_v2.md](paper_v2.md)）：
+下表按证明依赖层级对核心结论分级（参考文献编号与 [paper_v2.md](paper_v2.md) 第 6 节 `[1]`–`[17]` 一致；核验过程见 [核查报告_Exp1与Exp4核心数学断言核验.md](核查报告_Exp1与Exp4核心数学断言核验.md)）：
 
 | 结论级别 | 涵盖核心结果 | 依据来源 / 证明路径 |
 | :--- | :--- | :--- |
-| **一、无条件严格证明** | • 任意图网络几何容量障碍定理、平直欧氏下底 $\sum D_e \ge 2$ 及 $W(S)$ 均值宽度律<br>• $C_4$ 交叉路由勾股帕累托边界与非对称死区（定理 3）<br>• Liouville 算符空间共享随机性–纠缠权衡不等式（定理 4）<br>• Behrend 球面哈希实现 $`R_{\mathrm{SLOCC}}(C_N \to \mathrm{GHZ}_2^{(N)}) = 2`$（定理 2）<br>• Renou Token 手性跃迁：$`\log_2 \underline{Q}(T_{S_3})=\log_2 3`$ 与 $`\log_2 \underline{Q}(T_{\mathrm{chir}}) = \log_2 3 + 1/3`$（定理 5）<br>• $m=4$ 实符号伪经典构造以机器精度重构 $P_{\mathrm{Renou}}(u)$（定理 6） | OpenAI 主论文（Theorem 1.1, Lemma 2.1, Lemma 2.2, Theorem 4.1, Theorem 5.3）、`TriangleSemiperimeter.lean`、Strassen (1991) `[38]` Theorem 4.1 & 5.3、本记录第 3.2 节显式单射构造与算符展开 |
-| **二、基于 `[27]` 闭式刻画并经 MIT 独立工作确认** | • 矩形矩阵乘法指数闭式公式 $\omega(F;x,y,z)$ 与对偶指数 $\alpha=1/2$<br>• 上穹顶不等式 $\sum \arcsin\sqrt{D_e} \le \pi$ 与凸包刻画 $`\mathcal{D}_3 \subseteq \mathcal{L},\; \mathrm{conv}(\mathcal{D}_3)=\mathcal{L}`$（定理 1）<br>• 非对称三角网络 $\triangle(1,1,z)$ 双相变效率 $\eta(1,1,z)$ 与天花板 $\eta_{\max} = 8/9$（推论 1.1）<br>• $`\lvert\mathrm{GHZ}_4\rangle \to \lvert RC_6\rangle`$ 逆催化代价 $9/8 = 1.125$ | OpenAI 伴随论文 `[27]`（`OAI-lean-docs-107.md`）+ Vassilevska Williams (MIT CSAIL, *The exponents for rectangular matrix multiplication are also tight*, 独立证明匹配下界与 $\alpha=1/2$ 及 $(1,k,1)$ 指数 $`1+k+\frac{1}{4k}`$) + Uznański / Amanov–van den Berg–Zuiddam 上界，结合本文 Legendre–Fenchel 对偶推导 |
-| **三、数值发现与开放猜想** | • **开放猜想 1**：三体谱线透镜内部实现性（是否严格有 $`\mathcal{D}_3 = \mathcal{L}`$）<br>• **开放猜想 2**：保半正定锥的“正定渐近谱”及联合容量–非定域性解析 Bell 不等式<br>• **数值校验发现**：6 比特 $W_6$ $\mathrm{AME}(6,2)$ 20 项三体边熵全为 $3.000000$ bits；$64\times 64$ 环形膨胀 SDP 精度与 Navascués `0.6803` 笔误勘正；$m=2,4,6$ 经典非负三局域同伦 $\ell_1$ 误差曲线；$`\lvert W_N\rangle`$ 下界 $k=5$ 饱和平台 | [run_experiments.py](run_experiments.py) 与 [numerical_results.json](numerical_results.json) |
+| **一、无条件严格证明** | • 任意图网络几何容量障碍定理（定理 1）、平直欧氏下底 $\sum D_e \ge 2$ 及 $W(S)$ 均值宽度律<br>• $C_4$ 交叉路由勾股帕累托边界与非对称死区（定理 4）<br>• Liouville 算符空间共享随机性–纠缠权衡不等式（定理 5）<br>• Behrend 球面哈希实现 $`R_{\mathrm{SLOCC}}(C_N \to \mathrm{GHZ}_2^{(N)}) = 2`$（定理 3）<br>• Renou Token 手性跃迁：$`\log_2 \underline{Q}(T_{S_3})=\log_2 3`$ 与 $`\log_2 \underline{Q}(T_{\mathrm{chir}}) = \log_2 3 + 1/3`$（定理 6）<br>• $m=4$ 实符号伪经典构造以机器精度重构 $P_{\mathrm{Renou}}(u)$（定理 7） | OpenAI 主论文 [1]（Theorem 1.1, Lemma 2.1, Lemma 2.2, Theorem 4.1, Theorem 5.3）、`TriangleSemiperimeter.lean`、Strassen [7] Theorem 4.1 & 5.3、本记录第 3.2 节显式单射构造与算符展开 |
+| **二、基于 [3] 闭式声明并经独立工作 [4–6] 确立** | • 矩形矩阵乘法指数闭式公式 $\omega(F;x,y,z)$ 与对偶指数 $\alpha_F=1/2$<br>• 上穹顶不等式 $\sum \arcsin\sqrt{D_e} \le \pi$ 与凸包刻画 $`\mathcal{D}_3 \subseteq \mathcal{L},\; \mathrm{conv}(\mathcal{D}_3)=\mathcal{L}`$（定理 2）<br>• 非对称三角网络 $\triangle(1,1,z)$ 双相变效率 $\eta(1,1,z)$ 与上限 $\eta_{\max} = 8/9$（推论 2.1）<br>• $`\lvert\mathrm{GHZ}_4\rangle \to \lvert RC_6\rangle`$ 逆催化代价 $9/8 = 1.125$ | OpenAI 伴随工作 [3]（`OAI-lean-docs-107.md`）+ Vassilevska Williams [4]（独立证明匹配下界、$\alpha_F=1/2$ 与 $(1,k,1)$ 指数 $`1+k+\frac{1}{4k}`$）+ Uznański [5] 与 Amanov–van den Berg–Zuiddam [6] 上界，结合本文 Legendre–Fenchel 对偶推导 |
+| **三、数值发现与开放猜想** | • **开放猜想 1**：三体谱线透镜内部实现性（是否 $`\mathcal{D}_3 = \mathcal{L}`$）<br>• **开放猜想 2**：保半正定锥的“正定渐近谱”及联合容量–非定域性解析 Bell 不等式<br>• **数值校验发现**：6 比特 $W_6$ $\mathrm{AME}(6,2)$ 20 项三体边熵均为 $3.000000$ bits；$64\times 64$ 环形膨胀 SDP 精度与 Navascués [13] `0.6803` 笔误勘正；$m=2,4,6$ 经典非负三局域同伦 $\ell_1$ 误差曲线；$`\lvert W_N\rangle`$ 下界 $k=5$ 平台 | [run_experiments.py](run_experiments.py) 与 [numerical_results.json](numerical_results.json) |
 
 ---
 
 ## 三、定稿图表一览 (Figures Gallery)
 
-| 图 0：量子网络–欧氏张量谱字典 | 图 1：三体谱线透镜 $\mathcal{L}$ 与 $\eta(1,1,z)$ 双相变 |
+| 示意图 1：量子网络–欧氏张量谱字典 | 图 1：三体谱线透镜 $\mathcal{L}$ 与 $\eta(1,1,z)$ 双相变 |
 | :---: | :---: |
-| ![fig0](fig0_theory_dictionary.png) | ![fig1](fig1_spectral_lens_irreversibility.png) |
+| ![示意图 1](fig0_theory_dictionary.png) | ![图 1](fig1_spectral_lens_irreversibility.png) |
 
 | 图 2：$C_4$ 勾股干涉边界与费米子态计数 | 图 3：基准态对比与 $(c_{\mathrm{edge}}, V)$ 二维联合相图 |
 | :---: | :---: |
-| ![fig2](fig2_pythagorean_routing_c4.png) | ![fig3](fig3_state_prep_inflation_vs_euclidean.png) |
+| ![图 2](fig2_pythagorean_routing_c4.png) | ![图 3](fig3_state_prep_inflation_vs_euclidean.png) |
 
-| 图 4a：多拷贝因果网络极限分岔范式 | 图 4：Renou 手性跃迁与正定锥 $\ell_1$ 鸿沟 |
+| 示意图 2：多拷贝因果网络极限分岔范式 | 图 4：Renou 手性跃迁与正定锥对比 |
 | :---: | :---: |
-| ![fig4a](fig4a_paradigm_bifurcation.png) | ![fig4](fig4_renou_rgb4_chiral_spectrum.png) |
+| ![示意图 2](fig4a_paradigm_bifurcation.png) | ![图 4](fig4_renou_rgb4_chiral_spectrum.png) |
 
-| 图 5：高维单形均值宽度与环网 $C_N$ 速率增益 |
+| 图 5：高维单形均值宽度与环网 $C_N$ 速率对比 |
 | :---: |
-| ![fig5](fig5_high_dim_cycle_simplex_geometry.png) |
+| ![图 5](fig5_high_dim_cycle_simplex_geometry.png) |
 
 ---
 
@@ -76,21 +76,24 @@
 
 ```text
 .
-├── paper_v2.md                                   # 公开研究记录正文（v2.1，GitHub MathJax 兼容）
-├── paper_v2.pdf                                  # 由 paper_v2.md 导出的排版整洁 PDF 版
+├── paper_v2.md                                   # 公开研究记录正文（v2.2，中文润色定稿，GitHub MathJax 兼容）
+├── paper_v2.pdf                                  # 由 paper_v2.md 经 XeLaTeX 排版编译的中文 PDF 版
+├── paper_v2_en.md                                # 公开研究记录英文版（v2.2，与中文版结构/编号严格对齐）
+├── paper_v2_en.pdf                               # 由 paper_v2_en.md 经 XeLaTeX 排版编译的英文 PDF 版
 ├── 核查报告_Exp1与Exp4核心数学断言核验.md          # Exp 1 与 Exp 4 数学严谨性核查与闭环修复记录
 ├── run_experiments.py                            # 全部 5 组实验与绘图复现脚本（支持 --only 局部重跑）
-├── numerical_results.json                        # 最新固化的实验数值结果快照
-├── fig0_theory_dictionary.png                    # 图 0（§1.1 理论字典）
+├── numerical_results.json                        # 实验数值结果快照
+├── fig0_theory_dictionary.png                    # 示意图 1（§1.1 理论字典）
 ├── fig1_spectral_lens_irreversibility.png        # 图 1（Exp 1）
 ├── fig2_pythagorean_routing_c4.png               # 图 2（Exp 2）
 ├── fig3_state_prep_inflation_vs_euclidean.png    # 图 3（Exp 3）
-├── fig4a_paradigm_bifurcation.png                # 图 4a（§4 范式分岔）
+├── fig4a_paradigm_bifurcation.png                # 示意图 2（§4 范式分岔）
 ├── fig4_renou_rgb4_chiral_spectrum.png           # 图 4（Exp 4）
 ├── fig5_high_dim_cycle_simplex_geometry.png      # 图 5（Exp 5）
 ├── requirements.txt                              # 锁定精确版本的 Python 依赖清单
-├── CITATION.cff                                  # 标准软件/研究记录引用元数据
-├── LICENSE                                       # 仓库许可协议
+├── CITATION.cff                                  # 标准研究记录引用元数据
+├── LICENSE                                       # 代码 MIT 许可协议（含双许可范围说明）
+├── LICENSE-DOCS                                  # 文档与图表 CC-BY 4.0 许可协议
 ├── .gitignore                                    # Git 忽略规则
 └── README.md                                     # 项目说明文档
 ```
@@ -101,13 +104,15 @@
 
 ### 1. 环境安装
 
-建议使用 Python 3.10+（依赖版本已精确锁定于 `requirements.txt`）：
+建议使用 Python 3.10+ 在独立虚拟环境中安装 `requirements.txt` 精确锁定的依赖（实测校验环境为 `D:\AgentTools\venvs\modeling`，含 `numpy==2.5.5`、`scipy==1.18.1`、`cvxpy==1.9.4`、`scs==3.3.2`、`matplotlib==3.11.2`）：
 
 ```bash
+python -m venv .venv
+# Windows PowerShell 激活：.venv\Scripts\Activate.ps1（Linux/macOS：source .venv/bin/activate）
 pip install -r requirements.txt
 ```
 
-### 2. 一键全量复现（约 8–9 分钟，与 `numerical_results.json` 实测 `total_runtime_s ≈ 535.4s` 一致，主要耗时在 Exp 3 的 $64\times 64$ SDP 与 Exp 4 的多起点 L-BFGS-B 同伦优化；仅重跑单模块如 `--only exp1 exp5` 为秒级）
+### 2. 全量复现（约 8–9 分钟，与 `numerical_results.json` 实测 `total_runtime_s ≈ 535.4s` 一致，主要耗时在 Exp 3 的 $64\times 64$ SDP 与 Exp 4 的多起点 L-BFGS-B 同伦优化；仅重跑单模块如 `--only exp1 exp5` 为秒级）
 
 ```bash
 python run_experiments.py
@@ -131,5 +136,5 @@ python run_experiments.py --only exp4
 
 ## 六、许可与引用 (License & Citation)
 
-- **双许可说明**：本仓库中的实验脚本与代码（`run_experiments.py` 等）采用 **[MIT License](LICENSE)**；研究记录文本与图表（`paper_v2.md`、`paper_v2.pdf`、`核查报告_Exp1与Exp4核心数学断言核验.md`、`fig0`–`fig5`）采用 **CC-BY 4.0（署名 4.0 国际许可协议）**，欢迎在署名来源的前提下公开引用与复用。
+- **双许可说明**：本仓库中的实验脚本与代码（`run_experiments.py` 等）采用 **[MIT License](LICENSE)**；研究记录文本、核查报告、数值快照与图表（`paper_v2.md`、`paper_v2.pdf`、`paper_v2_en.md`、`paper_v2_en.pdf`、`README.md`、`核查报告_Exp1与Exp4核心数学断言核验.md`、`fig0`–`fig5`、`fig4a`）采用 **[CC-BY 4.0](LICENSE-DOCS)**（署名 4.0 国际许可协议），欢迎在署名来源的前提下公开引用与复用。
 - **引用元数据**：请参见仓库根目录的 [CITATION.cff](CITATION.cff)。

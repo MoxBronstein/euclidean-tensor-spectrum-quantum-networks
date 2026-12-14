@@ -1,4 +1,11 @@
-MIT License
+MIT License (Applicable to Source Code and Scripts)
+
+Note on Dual Licensing:
+This MIT License applies strictly to the source code and numerical scripts in this
+repository (such as `run_experiments.py`). All written documents, audit reports,
+and generated figures (`paper_v2.md`, `paper_v2.pdf`, `paper_v2_en.md`,
+`paper_v2_en.pdf`, `README.md`, `fig*.png`, and `核查报告_Exp1与Exp4核心数学断言核验.md`) are licensed separately under
+Creative Commons Attribution 4.0 International (CC-BY 4.0); see `LICENSE-DOCS`.
 
 Copyright (c) 2026 MoxBronstein
 
