@@ -1,0 +1,27 @@
+# Python bytecode & caches
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE & OS metadata
+.vscode/
+.idea/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+
+# Local copies, drafts, and temporary backups
+研究草稿_张量渐近谱欧几里得几何与量子网络非定域性.md
+tree.txt
+*副本*
+*.bak
+*.tmp
+*.swp
+~*
