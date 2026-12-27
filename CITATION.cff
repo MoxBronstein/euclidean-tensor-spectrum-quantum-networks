@@ -2,16 +2,14 @@ cff-version: 1.2.0
 message: "If you use or cite this public research record and reproducible code, please cite it using the metadata below."
 type: software
 title: "Euclidean Geometry in the Asymptotic Spectrum of Tensors and Quantum Network Nonlocality"
-version: "2.3.0"
+version: "2.3.1"
 date-released: "2026-12-27"
 authors:
   - family-names: "MoxBronstein"
     alias: "Moxb"
 repository-code: "https://github.com/MoxBronstein/euclidean-tensor-spectrum-quantum-networks"
 url: "https://github.com/MoxBronstein/euclidean-tensor-spectrum-quantum-networks"
-license:
-  - MIT
-  - CC-BY-4.0
+license: MIT
 keywords:
   - quantum network nonlocality
   - asymptotic spectrum of tensors
