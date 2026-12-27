@@ -10,6 +10,7 @@
 [![PDF](https://img.shields.io/badge/PDF-paper__v2.pdf-red.svg)](paper_v2.pdf)
 [![PDF (EN)](https://img.shields.io/badge/PDF%20(EN)-paper__v2__en.pdf-red.svg)](paper_v2_en.pdf)
 [![EN](https://img.shields.io/badge/Markdown%20(EN)-paper__v2__en.md-blue.svg)](paper_v2_en.md)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25681212.svg)](https://doi.org/10.5281/zenodo.25681212)
 [![License](https://img.shields.io/badge/License-Code%20MIT%20%7C%20Docs%20CC--BY%204.0-lightgrey.svg)](#六许可与引用-license--citation)
 
 ## 声明

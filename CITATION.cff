@@ -4,6 +4,14 @@ type: software
 title: "Euclidean Geometry in the Asymptotic Spectrum of Tensors and Quantum Network Nonlocality"
 version: "2.3.1"
 date-released: "2026-12-27"
+doi: "10.5281/zenodo.25681213"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25681212"
+    description: "Concept DOI (all versions)"
+  - type: doi
+    value: "10.5281/zenodo.25681213"
+    description: "Version DOI (v2.3.1)"
 authors:
   - family-names: "MoxBronstein"
     alias: "Moxb"
